@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Personal engineering portfolio template for GitHub Pages with a light purple theme and Smiski easter eggs.">
+<title>[Your Name] | Portfolio</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root{
+  --bg-page:#f5f0fc;
+  --bg-nav:rgba(245,240,252,.88);
+  --bg-surface:#ffffff;
+  --bg-lilac:#ebe2fa;
+  --bg-lilac-soft:#f2ecfc;
+  --border-subtle:#dfd3f5;
+  --border-card:#cdbaf0;
+  --ink-primary:#1e1633;
+  --ink-secondary:#4a3f6b;
+  --ink-muted:#6e6291;
+  --accent:#6d3fd9;
+  --accent-hover:#562bb8;
+  --accent-soft:#e4d7fc;
+  --smiski-glow:#b9f65c;
+}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{
+  font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
+  background-color:var(--bg-page);
+  background-image:radial-gradient(rgba(109,63,217,.12) 1px,transparent 1px);
+  background-size:20px 20px;
+  color:var(--ink-primary);
+}
+code,.font-mono{font-family:'JetBrains Mono',monospace}
+.anchor{scroll-margin-top:5rem}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+#site-nav{
+  background:var(--bg-nav);
+  -webkit-backdrop-filter:blur(10px);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--border-subtle);
+}
+.nav-link{
+  color:var(--ink-muted);
+  padding:.25rem 0;
+  border-bottom:2px solid transparent;
+  transition:color .15s,border-color .15s;
+}
+.nav-link:hover{color:var(--ink-primary)}
+.nav-link.active{color:var(--accent);border-bottom-color:var(--accent);font-weight:500}
+.skip-link{
+  position:fixed;top:.5rem;left:.5rem;z-index:100;
+  padding:.5rem .9rem;background:var(--bg-surface);
+  border:1px solid var(--accent);color:var(--ink-primary);
+  border-radius:.375rem;font-size:.8rem;transform:translateY(-200%);
+}
+.skip-link:focus{transform:none}
+.no-scrollbar{scrollbar-width:none;-ms-overflow-style:none}
+.no-scrollbar::-webkit-scrollbar{display:none}
+.text-link{
+  text-decoration:underline;text-underline-offset:4px;
+  text-decoration-color:var(--border-card);
+  transition:text-decoration-color .15s,color .15s;
+}
+.text-link:hover{color:var(--accent);text-decoration-color:var(--accent)}
+
+.blank-card{
+  background:rgba(255,255,255,.88);
+  border:1px solid var(--border-card);
+  border-radius:.875rem;
+  transition:border-color .2s,box-shadow .2s;
+}
+.blank-card:hover{
+  border-color:var(--accent);
+  box-shadow:0 10px 28px -16px rgba(109,63,217,.35);
+}
+.blank-template{
+  background:rgba(242,236,252,.72);
+  border:1.5px dashed var(--border-card);
+  border-radius:.875rem;
+}
+.skill-pill{
+  display:inline-block;
+  padding:.22rem .68rem;
+  font-size:.78rem;
+  color:var(--ink-secondary);
+  background:var(--bg-lilac-soft);
+  border:1px solid var(--border-subtle);
+  border-radius:9999px;
+}
+
+/* Smiski Ledge Easter Eggs */
+.smiski-egg{
+  appearance:none;
+  -webkit-appearance:none;
+  background:transparent;
+  border:0;
+  padding:0;
+  cursor:pointer;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  color:#d9f2a8;
+  transition:transform .25s cubic-bezier(.34,1.56,.64,1),filter .25s ease,color .25s ease;
+}
+.smiski-egg:hover{
+  transform:translateY(-3px) scale(1.06);
+  filter:drop-shadow(0 5px 10px rgba(30,22,51,.16));
+}
+.smiski-egg.found{
+  color:var(--smiski-glow);
+  filter:drop-shadow(0 0 10px rgba(163,230,53,.88)) drop-shadow(0 0 20px rgba(163,230,53,.42));
+}
+.smiski-badge{
+  position:fixed;
+  right:1rem;
+  bottom:1rem;
+  z-index:45;
+  display:inline-flex;
+  align-items:center;
+  gap:.5rem;
+  padding:.42rem .8rem;
+  border-radius:9999px;
+  background:rgba(255,255,255,.92);
+  border:1px solid var(--border-card);
+  color:var(--ink-primary);
+  font-size:.75rem;
+  font-weight:500;
+  box-shadow:0 8px 20px -10px rgba(30,22,51,.25);
+  -webkit-backdrop-filter:blur(8px);
+  backdrop-filter:blur(8px);
+  cursor:pointer;
+  transition:transform .2s ease,border-color .2s ease,background-color .2s ease;
+}
+.smiski-badge:hover{
+  transform:translateY(-2px);
+  border-color:var(--accent);
+}
+.smiski-badge.all-found{
+  background:#ecfccb;
+  border-color:#84cc16;
+  color:#1a2e05;
+}
+</style>
+</head>
+<body class="min-h-screen antialiased selection:bg-[#e4d7fc] selection:text-[#1e1633]">
+
+<a href="#projects" class="skip-link font-mono">Skip to projects</a>
+
+<nav id="site-nav" class="fixed top-0 inset-x-0 z-50" aria-label="Primary">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between">
+    <a href="#about" class="shrink-0 inline-flex items-center gap-2 font-semibold text-sm text-[#1e1633] group" aria-label="Back to top">
+      <i class="fa-solid fa-sparkles text-[#8d7eb8] group-hover:text-[#6d3fd9] transition-colors" aria-hidden="true"></i>
+      <span>[Your Name]</span>
+    </a>
+    <div class="flex items-center gap-4 sm:gap-6 text-xs sm:text-sm min-w-0 ml-4 px-1 py-2 overflow-x-auto whitespace-nowrap no-scrollbar">
+      <a href="#about" class="nav-link" data-section="about">About</a>
+      <a href="#projects" class="nav-link" data-section="projects">Projects</a>
+      <a href="#experience" class="nav-link" data-section="experience">Experience</a>
+      <a href="#skills" class="nav-link" data-section="skills">Skills</a>
+      <a href="#contact" class="nav-link" data-section="contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<!-- Reusable SVG Smiski Ledge Sprites -->
+<svg width="0" height="0" class="sr-only" aria-hidden="true">
+  <defs>
+    <!-- 1. Peeking over ledge holding phone -->
+    <g id="smiski-phone">
+      <circle cx="32" cy="24" r="14" fill="currentColor"/>
+      <ellipse cx="32" cy="24" rx="14" ry="14" fill="url(#smiskiShade)"/>
+      <path d="M16 44 C16 36, 22 33, 32 33 C42 33, 48 36, 48 44 Z" fill="currentColor"/>
+      <rect x="19" y="25" width="9" height="14" rx="2" fill="#8b7aa8" stroke="#5b4d75" stroke-width="1.2"/>
+      <circle cx="28.5" cy="25" r="1.4" fill="#263314"/>
+      <circle cx="35.5" cy="25" r="1.4" fill="#263314"/>
+      <path d="M31.2 28.2 Q32 29.2 32.8 28.2" fill="none" stroke="#263314" stroke-width="1.3" stroke-linecap="round"/>
+    </g>
+
+    <!-- 2. Hanging / kicking off edge in patterned shorts -->
+    <g id="smiski-kick">
+      <circle cx="32" cy="14" r="11" fill="currentColor"/>
+      <ellipse cx="32" cy="14" rx="11" ry="11" fill="url(#smiskiShade)"/>
+      <path d="M25 24 L39 24 L37 36 L27 36 Z" fill="currentColor"/>
+      <path d="M25 31 Q32 29 41 32 L40 41 Q33 43 26 40 Z" fill="#8d7ea8" stroke="#5e5078" stroke-width="1.2"/>
+      <circle cx="31" cy="36.5" r="2.8" fill="#efe9fb" opacity="0.85"/>
+      <circle cx="36.5" cy="38.5" r="1.1" fill="#efe9fb"/>
+      <circle cx="39" cy="39.5" r="1.1" fill="#efe9fb"/>
+      <path d="M29 40 L27 53 Q26.5 56 29.5 56 Q32 56 32.5 53 L33.5 41" fill="currentColor"/>
+      <path d="M40 35 L48 30 Q51 28.5 52.5 31 Q54 33.5 51 35.5 L40 40" fill="currentColor"/>
+    </g>
+
+    <!-- 3. Chin-on-hand peeking over ledge -->
+    <g id="smiski-chin">
+      <circle cx="32" cy="24" r="14" fill="currentColor"/>
+      <ellipse cx="32" cy="24" rx="14" ry="14" fill="url(#smiskiShade)"/>
+      <path d="M17 44 C17 37, 23 34, 32 34 C41 34, 47 37, 47 44 Z" fill="currentColor"/>
+      <path d="M21 43 L20 32 Q19.5 29.5 22 29.5 Q24.5 29.5 24.5 32.5 L25 43" fill="currentColor"/>
+      <circle cx="28.5" cy="25" r="1.4" fill="#263314"/>
+      <circle cx="35.5" cy="25" r="1.4" fill="#263314"/>
+      <path d="M31.2 28.5 Q32 29.5 32.8 28.5" fill="none" stroke="#263314" stroke-width="1.3" stroke-linecap="round"/>
+    </g>
+
+    <!-- 4. Sleepy beanie Smiski resting on ledge -->
+    <g id="smiski-beanie">
+      <circle cx="32" cy="25" r="13.5" fill="currentColor"/>
+      <ellipse cx="32" cy="25" rx="13.5" ry="13.5" fill="url(#smiskiShade)"/>
+      <path d="M18.5 21 C18.5 11, 45.5 11, 45.5 21 Z" fill="#8676a3" stroke="#584973" stroke-width="1.2"/>
+      <rect x="17.5" y="19" width="29" height="4.5" rx="2.2" fill="#776696" stroke="#584973" stroke-width="1.2"/>
+      <path d="M18 44 C18 37, 24 34, 32 34 C40 34, 46 37, 46 44 Z" fill="currentColor"/>
+      <path d="M26.5 28 Q28.5 30 30.5 28" fill="none" stroke="#263314" stroke-width="1.3" stroke-linecap="round"/>
+      <path d="M33.5 28 Q35.5 30 37.5 28" fill="none" stroke="#263314" stroke-width="1.3" stroke-linecap="round"/>
+      <path d="M31.2 31.5 Q32 32.3 32.8 31.5" fill="none" stroke="#263314" stroke-width="1.2" stroke-linecap="round"/>
+    </g>
+
+    <!-- 5. Upside-down hanging Smiski -->
+    <g id="smiski-upside">
+      <path d="M27 8 L27 21 Q27 23.5 29.5 23.5 Q31.5 23.5 31.5 21 L31.5 9" fill="currentColor"/>
+      <path d="M32.5 9 L32.5 21 Q32.5 23.5 34.5 23.5 Q37 23.5 37 21 L37 8" fill="currentColor"/>
+      <path d="M25 21 L39 21 L37.5 33 L26.5 33 Z" fill="currentColor"/>
+      <path d="M26 24 L15 39 Q13.5 41.5 16 43 Q18.5 44.5 20.5 42 L28 29" fill="currentColor"/>
+      <path d="M38 24 L49 39 Q50.5 41.5 48 43 Q45.5 44.5 43.5 42 L36 29" fill="currentColor"/>
+      <circle cx="32" cy="43" r="12.5" fill="currentColor"/>
+      <ellipse cx="32" cy="43" rx="12.5" ry="12.5" fill="url(#smiskiShade)"/>
+      <circle cx="28.5" cy="44" r="1.4" fill="#263314"/>
+      <circle cx="35.5" cy="44" r="1.4" fill="#263314"/>
+      <path d="M31.2 40.5 Q32 39.7 32.8 40.5" fill="none" stroke="#263314" stroke-width="1.2" stroke-linecap="round"/>
+    </g>
+
+    <radialGradient id="smiskiShade" cx="35%" cy="28%" r="70%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#7c9c5e" stop-opacity="0.22"/>
+    </radialGradient>
+  </defs>
+</svg>
+
+<div class="max-w-5xl mx-auto px-6 pt-28 pb-24">
+
+  <!-- About -->
+  <header id="about" class="anchor mb-20">
+    <div class="relative blank-card p-6 sm:p-8">
+      <!-- Smiski #1: Chin-resting Smiski peeking over header -->
+      <button type="button" class="smiski-egg absolute -top-9 right-8 sm:right-12 w-12 h-11" data-smiski="1" aria-label="Smiski easter egg 1" title="Click me! (Smiski)">
+        <svg viewBox="0 0 64 46" class="w-full h-full overflow-visible"><use href="#smiski-chin"/></svg>
+      </button>
+
+      <h1 class="text-3xl sm:text-4xl font-semibold tracking-tight text-[#1e1633]">[Your Name]</h1>
+      <p class="text-[#6e6291] mt-2">[Your Major / Program] • [Your School or Organization]</p>
+      <p class="text-[#4a3f6b] leading-relaxed mt-5">[Write a short 2–3 sentence intro about what you build, your main interests, and what opportunities you are looking for.]</p>
+      <div class="flex flex-wrap gap-4 mt-6 text-sm">
+        <a href="[https://github.com/your-username]" target="_blank" rel="noopener noreferrer" class="text-link inline-flex items-center gap-1.5"><i class="fa-brands fa-github"></i> GitHub</a>
+        <a href="[https://linkedin.com/in/your-profile]" target="_blank" rel="noopener noreferrer" class="text-link inline-flex items-center gap-1.5"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>
+        <a href="mailto:[your-email@example.com]" class="text-link inline-flex items-center gap-1.5"><i class="fa-regular fa-envelope"></i> Email</a>
+        <a href="[resume-link.pdf]" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-[#6d3fd9] text-white hover:bg-[#562bb8] transition-colors"><i class="fa-regular fa-file-lines"></i> Resume</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Projects -->
+  <section id="projects" class="anchor mb-20">
+    <div class="relative flex items-center justify-between mb-6">
+      <div>
+        <h2 class="text-xl font-semibold tracking-tight text-[#1e1633]">Projects</h2>
+        <p class="text-sm text-[#6e6291] mt-1">Fill in the blank templates below or copy any project block to add more.</p>
+      </div>
+      <!-- Smiski #2: Upside-down hanging Smiski -->
+      <button type="button" class="smiski-egg w-11 h-14" data-smiski="2" aria-label="Smiski easter egg 2" title="Click me! (Smiski)">
+        <svg viewBox="0 0 64 58" class="w-full h-full overflow-visible"><use href="#smiski-upside"/></svg>
+      </button>
+    </div>
+
+    <div class="space-y-6">
+      <!-- Project 1: CNC Sticker Machine -->
+      <article class="relative blank-card p-6 sm:p-7">
+        <!-- Smiski #3: Smiski holding phone along card edge -->
+        <button type="button" class="smiski-egg hidden sm:inline-flex absolute -top-9 right-8 w-12 h-11" data-smiski="3" aria-label="Smiski easter egg 3" title="Click me! (Smiski)">
+          <svg viewBox="0 0 64 46" class="w-full h-full overflow-visible"><use href="#smiski-phone"/></svg>
+        </button>
+
+        <h3 class="text-lg font-semibold text-[#1e1633]">CNC Sticker Machine</h3>
+        <ul class="list-disc list-inside space-y-1.5 text-sm text-[#4a3f6b] leading-relaxed mt-3">
+          <li>Designing the machine's gantry system using CAD, developing the mechanical structure to support controlled movement during sticker cutting.</li>
+          <li>Responsible for CAD modeling and mechanical design of the gantry assembly.</li>
+        </ul>
+        <p class="text-sm text-[#4a3f6b] leading-relaxed mt-4">
+          <strong class="text-[#1e1633]">Description:</strong> I am working in a five-person team to create a CNC sticker machine that draws and then cuts out stickers. I am working on designing and iterating on the gantry system and developing the mechanical structure to support the controlled movement during sticker drawing and cutting. I am using Onshape to CAD the parts and then using various fabrication methods such as milling, laser cutting, 3D printing, and turning. This project is currently in progress.
+        </p>
+        <div class="mt-4">
+          <h4 class="text-xs font-semibold uppercase tracking-wider text-[#6e6291] mb-2">Skills:</h4>
+          <ul class="list-disc list-inside space-y-1 text-sm text-[#4a3f6b]">
+            <li>Integrating designs with electrical and software systems</li>
+            <li>Operating and fabricating using the manual mill</li>
+            <li>Operating a cold saw</li>
+            <li>Collaborating on CAD when designing different parts</li>
+            <li>Creating a two axis gantry systems.</li>
+            <li>Fabrication and assembly using metal.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Blank Project Template 2 -->
+      <article class="blank-template p-6 sm:p-7">
+        <h3 class="text-lg font-semibold text-[#1e1633]">[Project Title]</h3>
+        <ul class="list-disc list-inside space-y-1.5 text-sm text-[#4a3f6b] leading-relaxed mt-3">
+          <li>[Contribution / responsibility bullet 1]</li>
+          <li>[Contribution / responsibility bullet 2]</li>
+        </ul>
+        <p class="text-sm text-[#4a3f6b] leading-relaxed mt-4">
+          <strong class="text-[#1e1633]">Description:</strong> [Write your project description, team size, tools/methods used, and current status.]
+        </p>
+        <div class="mt-4">
+          <h4 class="text-xs font-semibold uppercase tracking-wider text-[#6e6291] mb-2">Skills:</h4>
+          <ul class="list-disc list-inside space-y-1 text-sm text-[#4a3f6b]">
+            <li>[Skill 1]</li>
+            <li>[Skill 2]</li>
+            <li>[Skill 3]</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Blank Project Template 3 -->
+      <article class="blank-template p-6 sm:p-7">
+        <h3 class="text-lg font-semibold text-[#1e1633]">[Project Title]</h3>
+        <ul class="list-disc list-inside space-y-1.5 text-sm text-[#4a3f6b] leading-relaxed mt-3">
+          <li>[Contribution / responsibility bullet 1]</li>
+          <li>[Contribution / responsibility bullet 2]</li>
+        </ul>
+        <p class="text-sm text-[#4a3f6b] leading-relaxed mt-4">
+          <strong class="text-[#1e1633]">Description:</strong> [Write your project description, team size, tools/methods used, and current status.]
+        </p>
+        <div class="mt-4">
+          <h4 class="text-xs font-semibold uppercase tracking-wider text-[#6e6291] mb-2">Skills:</h4>
+          <ul class="list-disc list-inside space-y-1 text-sm text-[#4a3f6b]">
+            <li>[Skill 1]</li>
+            <li>[Skill 2]</li>
+            <li>[Skill 3]</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Experience -->
+  <section id="experience" class="anchor mb-20">
+    <div class="relative flex items-center justify-between mb-6">
+      <h2 class="text-xl font-semibold tracking-tight text-[#1e1633]">Experience</h2>
+      <!-- Smiski #4: Sleepy beanie Smiski -->
+      <button type="button" class="smiski-egg w-12 h-11" data-smiski="4" aria-label="Smiski easter egg 4" title="Click me! (Smiski)">
+        <svg viewBox="0 0 64 46" class="w-full h-full overflow-visible"><use href="#smiski-beanie"/></svg>
+      </button>
+    </div>
+    <div class="blank-template p-6 sm:p-7 space-y-6">
+      <div>
+        <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
+          <h3 class="font-semibold text-[#1e1633]">[Role / Position Title] — [Organization / Lab / Club]</h3>
+          <span class="text-xs font-mono text-[#6e6291]">[Start Date – End Date]</span>
+        </div>
+        <ul class="list-disc list-inside space-y-1 text-sm text-[#4a3f6b] mt-2.5">
+          <li>[Key responsibility or impact bullet 1]</li>
+          <li>[Key responsibility or impact bullet 2]</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills" class="anchor mb-20">
+    <h2 class="text-xl font-semibold tracking-tight text-[#1e1633] mb-6">Skills</h2>
+    <div class="blank-template p-6 sm:p-7 flex flex-wrap gap-2">
+      <span class="skill-pill">[Skill / Tool 1]</span>
+      <span class="skill-pill">[Skill / Tool 2]</span>
+      <span class="skill-pill">[Skill / Tool 3]</span>
+      <span class="skill-pill">[Skill / Tool 4]</span>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="contact" class="anchor relative pt-10 border-t border-[#cdbaf0] flex flex-col sm:flex-row justify-between items-center gap-4 text-sm text-[#6e6291]">
+    <!-- Smiski #5: Kicking Smiski along footer edge -->
+    <button type="button" class="smiski-egg hidden sm:inline-flex absolute -top-12 left-1/2 -translate-x-1/2 w-12 h-13" data-smiski="5" aria-label="Smiski easter egg 5" title="Click me! (Smiski)">
+      <svg viewBox="0 0 64 58" class="w-full h-full overflow-visible"><use href="#smiski-kick"/></svg>
+    </button>
+    <p>© [Year] [Your Name]</p>
+    <div class="flex flex-wrap items-center justify-center gap-5">
+      <a href="mailto:[your-email@example.com]" class="text-link">Email</a>
+      <a href="[https://github.com/your-username]" target="_blank" rel="noopener noreferrer" class="text-link">GitHub</a>
+      <a href="[https://linkedin.com/in/your-profile]" target="_blank" rel="noopener noreferrer" class="text-link">LinkedIn</a>
+    </div>
+  </footer>
+</div>
+
+<!-- Smiski discovery badge -->
+<button type="button" id="smiski-badge" class="smiski-badge" aria-live="polite" title="Click to find hidden Smiskis around the page">
+  <span class="w-2.5 h-2.5 rounded-full bg-[#a3e635] border border-[#65a30d]" aria-hidden="true"></span>
+  <span>Smiskis found: <strong id="smiski-count">0</strong>/5</span>
+</button>
+
+<script>
+const foundSmiskis = new Set();
+const smiskiCountEl = document.getElementById('smiski-count');
+const smiskiBadge = document.getElementById('smiski-badge');
+const smiskiButtons = Array.from(document.querySelectorAll('.smiski-egg[data-smiski]'));
+
+function updateSmiskiTracker(){
+  smiskiCountEl.textContent = String(foundSmiskis.size);
+  if (foundSmiskis.size === smiskiButtons.length){
+    smiskiBadge.classList.add('all-found');
+    smiskiBadge.title = 'All 5 Smiskis glowing!';
+  }
+}
+
+smiskiButtons.forEach(btn => {
+  btn.addEventListener('click', () => {
+    foundSmiskis.add(btn.dataset.smiski);
+    btn.classList.add('found');
+    updateSmiskiTracker();
+  });
+});
+
+smiskiBadge.addEventListener('click', () => {
+  const target = smiskiButtons.find(b => !foundSmiskis.has(b.dataset.smiski)) || smiskiButtons[0];
+  if (target){
+    target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    setTimeout(() => {
+      foundSmiskis.add(target.dataset.smiski);
+      target.classList.add('found');
+      updateSmiskiTracker();
+    }, 350);
+  }
+});
+
+const sections = Array.from(document.querySelectorAll('header[id], section[id], footer[id]'));
+const navLinks = Array.from(document.querySelectorAll('.nav-link[data-section]'));
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting){
+      const id = entry.target.id;
+      navLinks.forEach(link => link.classList.toggle('active', link.dataset.section === id));
+    }
+  });
+}, { rootMargin: '-25% 0px -65% 0px' });
+sections.forEach(sec => observer.observe(sec));
+</script>
+</body>
+</html>
