@@ -199,7 +199,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
         <div class="min-w-0 text-center sm:text-left">
           <h1 class="text-3xl sm:text-4xl font-semibold tracking-tight text-[#1e1633]">Eiley Shat</h1>
           <p class="text-[#6e6291] mt-2">Eiley Shat • Olin College of Engineering</p>
-          <p class="text-[#4a3f6b] leading-relaxed mt-5">[Write a short 2–3 sentence intro about what you build, your main interests, and what opportunities you are looking for.]</p>
+          <p class="text-[#4a3f6b] leading-relaxed mt-5"> I am a mechanical engineering student at Olin College of Engineering with hands-on experience in rapid prototyping, fabrication, mechanical systems, and thermodynamics. I enjoy applying engineering principles to develop practical, user-centered solutions and am particularly interested in product design, thermal systems, and manufacturing. I am currently seeking a Summer 2027 engineering internship where I can apply my technical skills, contribute to meaningful projects, and continue developing as an engineer.
+</p>
           <div class="flex flex-wrap justify-center sm:justify-start gap-4 mt-6 text-sm">
             <a href="[https://www.linkedin.com/in/eiley-shat-30375a3b5/]" target="_blank" rel="noopener noreferrer" class="text-link inline-flex items-center gap-1.5"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>
             <a href="mailto:[ehsat@olin.edu]" class="text-link inline-flex items-center gap-1.5"><i class="fa-regular fa-envelope"></i> Email</a>
@@ -303,6 +304,42 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
         </div>
       </div>
 
+      <!-- Project 7: 2.5D Scanner -->
+      <div class="project-card">
+        <button type="button" class="project-open" aria-haspopup="dialog">
+          <div class="project-thumb">
+            <div class="project-fallback" aria-hidden="true"><i class="fa-regular fa-image"></i></div>
+            <img src="images/images/scanner-2-5d/1.jpg" alt="2.5D Scanner" loading="lazy" onerror="this.style.display='none'">
+            <div class="project-title-overlay">2.5D Scanner</div>
+            <span class="project-hint" aria-hidden="true"><i class="fa-solid fa-expand"></i></span>
+          </div>
+        </button>
+        <div class="project-detail" hidden>
+          <!-- Photos: add or remove <img> lines. The first one is also the card thumbnail. -->
+          <div class="project-images">
+            <img src="images/images/scanner-2-5d/1.jpg" alt="2.5D Scanner photo 1">
+            <img src="images/images/scanner-2-5d/2.jpg" alt="2.5D Scanner photo 2">
+            <img src="images/images/scanner-2-5d/3.jpg" alt="2.5D Scanner photo 3">
+            <img src="images/images/scanner-2-5d/5.jpg" alt="2.5D Scanner photo 5">
+            <img src="images/images/scanner-2-5d/6.jpg" alt="2.5D Scanner photo 6">
+          </div>
+          <h3 class="text-xl font-semibold text-[#1e1633]">2.5D Scanner</h3>
+          <p class="text-xs font-mono text-[#6e6291] mt-1">Team of 2</p>
+          <p class="text-sm text-[#4a3f6b] leading-relaxed mt-4"><strong class="text-[#1e1633]">Description:</strong> I worked with a teammate to design and build a 2.5D scanner that uses an IR distance sensor and two servo motors to scan physical objects. I designed the mechanical housing in Onshape, 3D printed the components, and assembled the final scanner. I also wrote MATLAB code using trigonometry to convert the sensor distance and servo angles into X, Y, and Z coordinates, allowing us to generate 3D visualizations of scanned objects.</p>
+          <h4 class="text-xs font-semibold uppercase tracking-wider text-[#6e6291] mt-5 mb-2">Skills:</h4>
+          <ul class="list-disc list-inside space-y-1 text-sm text-[#4a3f6b]">
+            <li>Onshape CAD modeling &amp; assembly</li>
+            <li>3D printing for rapid prototyping</li>
+            <li>MATLAB programming for data visualization</li>
+            <li>Trigonometry and coordinate transformations</li>
+            <li>Sensor data processing</li>
+            <li>Iterative design with troubleshooting</li>
+            <li>Servo mechanisms and motion control</li>
+          </ul>
+        </div>
+      </div>
+
+
       <!-- Project 3: Album Cover Kinetic Sculpture -->
       <div class="project-card">
         <button type="button" class="project-open" aria-haspopup="dialog">
@@ -378,109 +415,6 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
         </div>
       </div>
 
-      <!-- Project 5: Biomimicry Hopper -->
-      <div class="project-card">
-        <button type="button" class="project-open" aria-haspopup="dialog">
-          <div class="project-thumb">
-            <div class="project-fallback" aria-hidden="true"><i class="fa-regular fa-image"></i></div>
-            <img src="images/images/biomimicry-hopper/1.jpg" alt="Biomimicry Hopper" loading="lazy" onerror="this.style.display='none'">
-            <div class="project-title-overlay">Biomimicry Hopper</div>
-            <span class="project-hint" aria-hidden="true"><i class="fa-solid fa-expand"></i></span>
-          </div>
-        </button>
-        <div class="project-detail" hidden>
-          <!-- Photos: add or remove <img> lines. The first one is also the card thumbnail. -->
-          <div class="project-images">
-            <img src="images/images/biomimicry-hopper/1.jpg" alt="Biomimicry Hopper photo 1">
-            <img src="images/images/biomimicry-hopper/2.jpg" alt="Biomimicry Hopper photo 2">
-            <img src="images/images/biomimicry-hopper/3.jpg" alt="Biomimicry Hopper photo 3">
-            <img src="images/images/biomimicry-hopper/4.jpg" alt="Biomimicry Hopper photo 4">
-          </div>
-          <h3 class="text-xl font-semibold text-[#1e1633]">Biomimicry Hopper</h3>
-          <p class="text-sm text-[#4a3f6b] leading-relaxed mt-4"><strong class="text-[#1e1633]">Description:</strong> I designed and built a hopper inspired by click beetles, using their unique ability to flip themselves into the air. I experimented with different shapes and weight distributions to recreate this movement using a fiberboard body, rubber tubing, and wooden dowels. I designed a trigger mechanism that stores energy by stretching the rubber tubing and releases it to make the hopper jump. I also created a collage to visually show the hopping motion, combining my interests in mechanical design and art.</p>
-          <h4 class="text-xs font-semibold uppercase tracking-wider text-[#6e6291] mt-5 mb-2">Skills:</h4>
-          <ul class="list-disc list-inside space-y-1 text-sm text-[#4a3f6b]">
-            <li>Biomimicry in mechanical design inspired by click beetles</li>
-            <li>Rubber-based energy storage and release mechanisms</li>
-            <li>Laser cutting design for custom fiberboard parts</li>
-            <li>Mechanical prototyping, testing, and iteration</li>
-            <li>Weight distribution for controlled flipping motion</li>
-            <li>Visual design inspired by natural movement</li>
-            <li>Collage creation to show mechanical motion</li>
-          </ul>
-        </div>
-      </div>
-
-      <!-- Project 6: Laser-Cut Ship Design &amp; CAD -->
-      <div class="project-card">
-        <button type="button" class="project-open" aria-haspopup="dialog">
-          <div class="project-thumb">
-            <div class="project-fallback" aria-hidden="true"><i class="fa-regular fa-image"></i></div>
-            <img src="images/images/laser-cut-ship/1.jpg" alt="Laser-Cut Ship Design &amp; CAD" loading="lazy" onerror="this.style.display='none'">
-            <div class="project-title-overlay">Laser-Cut Ship Design &amp; CAD</div>
-            <span class="project-hint" aria-hidden="true"><i class="fa-solid fa-expand"></i></span>
-          </div>
-        </button>
-        <div class="project-detail" hidden>
-          <!-- Photos: add or remove <img> lines. The first one is also the card thumbnail. -->
-          <div class="project-images">
-            <img src="images/images/laser-cut-ship/1.jpg" alt="Laser-Cut Ship Design &amp; CAD photo 1">
-            <img src="images/images/laser-cut-ship/2.jpg" alt="Laser-Cut Ship Design &amp; CAD photo 2">
-            <img src="images/images/laser-cut-ship/3.jpg" alt="Laser-Cut Ship Design &amp; CAD photo 3">
-            <img src="images/images/laser-cut-ship/4.jpg" alt="Laser-Cut Ship Design &amp; CAD photo 4">
-            <img src="images/images/laser-cut-ship/5.jpg" alt="Laser-Cut Ship Design &amp; CAD photo 5">
-          </div>
-          <h3 class="text-xl font-semibold text-[#1e1633]">Laser-Cut Ship Design &amp; CAD</h3>
-          <p class="text-sm text-[#4a3f6b] leading-relaxed mt-4"><strong class="text-[#1e1633]">Description:</strong> I designed and fabricated a laser-cut plywood box inspired by a wooden pirate ship. I used SolidWorks to model the box and incorporate five different types of joints and four types of fasteners. I created a chipboard prototype to test my design before laser cutting the final version out of quarter-inch plywood. I also gained experience with woodworking tools, selecting joints and fasteners, and assemblies on SolidWorks.</p>
-          <h4 class="text-xs font-semibold uppercase tracking-wider text-[#6e6291] mt-5 mb-2">Skills:</h4>
-          <ul class="list-disc list-inside space-y-1 text-sm text-[#4a3f6b]">
-            <li>Basic machines such as: Band Saw, Belt Sander, and Drill Press</li>
-            <li>Concept sketching and physical prototyping</li>
-            <li>SolidWorks CAD modeling and assembly</li>
-            <li>Designing for and using the laser cutter</li>
-            <li>Joint and fastener selection</li>
-            <li>Fabrication and assembly with basic tools</li>
-            <li>Project planning and documentation</li>
-          </ul>
-        </div>
-      </div>
-
-      <!-- Project 7: 2.5D Scanner -->
-      <div class="project-card">
-        <button type="button" class="project-open" aria-haspopup="dialog">
-          <div class="project-thumb">
-            <div class="project-fallback" aria-hidden="true"><i class="fa-regular fa-image"></i></div>
-            <img src="images/images/scanner-2-5d/1.jpg" alt="2.5D Scanner" loading="lazy" onerror="this.style.display='none'">
-            <div class="project-title-overlay">2.5D Scanner</div>
-            <span class="project-hint" aria-hidden="true"><i class="fa-solid fa-expand"></i></span>
-          </div>
-        </button>
-        <div class="project-detail" hidden>
-          <!-- Photos: add or remove <img> lines. The first one is also the card thumbnail. -->
-          <div class="project-images">
-            <img src="images/images/scanner-2-5d/1.jpg" alt="2.5D Scanner photo 1">
-            <img src="images/images/scanner-2-5d/2.jpg" alt="2.5D Scanner photo 2">
-            <img src="images/images/scanner-2-5d/3.jpg" alt="2.5D Scanner photo 3">
-            <img src="images/images/scanner-2-5d/4.jpg" alt="2.5D Scanner photo 4">
-            <img src="images/images/scanner-2-5d/5.jpg" alt="2.5D Scanner photo 5">
-            <img src="images/images/scanner-2-5d/6.jpg" alt="2.5D Scanner photo 6">
-          </div>
-          <h3 class="text-xl font-semibold text-[#1e1633]">2.5D Scanner</h3>
-          <p class="text-xs font-mono text-[#6e6291] mt-1">Team of 2</p>
-          <p class="text-sm text-[#4a3f6b] leading-relaxed mt-4"><strong class="text-[#1e1633]">Description:</strong> I worked with a teammate to design and build a 2.5D scanner that uses an IR distance sensor and two servo motors to scan physical objects. I designed the mechanical housing in Onshape, 3D printed the components, and assembled the final scanner. I also wrote MATLAB code using trigonometry to convert the sensor distance and servo angles into X, Y, and Z coordinates, allowing us to generate 3D visualizations of scanned objects.</p>
-          <h4 class="text-xs font-semibold uppercase tracking-wider text-[#6e6291] mt-5 mb-2">Skills:</h4>
-          <ul class="list-disc list-inside space-y-1 text-sm text-[#4a3f6b]">
-            <li>Onshape CAD modeling &amp; assembly</li>
-            <li>3D printing for rapid prototyping</li>
-            <li>MATLAB programming for data visualization</li>
-            <li>Trigonometry and coordinate transformations</li>
-            <li>Sensor data processing</li>
-            <li>Iterative design with troubleshooting</li>
-            <li>Servo mechanisms and motion control</li>
-          </ul>
-        </div>
-      </div>
-
       <!-- Project 8: Piano Automata -->
       <div class="project-card">
         <button type="button" class="project-open" aria-haspopup="dialog">
@@ -515,6 +449,77 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
         </div>
       </div>
 
+      
+      <!-- Project 6: Laser-Cut Ship Design &amp; CAD -->
+      <div class="project-card">
+        <button type="button" class="project-open" aria-haspopup="dialog">
+          <div class="project-thumb">
+            <div class="project-fallback" aria-hidden="true"><i class="fa-regular fa-image"></i></div>
+            <img src="images/images/laser-cut-ship/1.jpg" alt="Laser-Cut Ship Design &amp; CAD" loading="lazy" onerror="this.style.display='none'">
+            <div class="project-title-overlay">Laser-Cut Ship Design &amp; CAD</div>
+            <span class="project-hint" aria-hidden="true"><i class="fa-solid fa-expand"></i></span>
+          </div>
+        </button>
+        <div class="project-detail" hidden>
+          <!-- Photos: add or remove <img> lines. The first one is also the card thumbnail. -->
+          <div class="project-images">
+            <img src="images/images/laser-cut-ship/1.jpg" alt="Laser-Cut Ship Design &amp; CAD photo 1">
+            <img src="images/images/laser-cut-ship/2.jpg" alt="Laser-Cut Ship Design &amp; CAD photo 2">
+            <img src="images/images/laser-cut-ship/3.jpg" alt="Laser-Cut Ship Design &amp; CAD photo 3">
+            <img src="images/images/laser-cut-ship/4.jpg" alt="Laser-Cut Ship Design &amp; CAD photo 4">
+            <img src="images/images/laser-cut-ship/5.jpg" alt="Laser-Cut Ship Design &amp; CAD photo 5">
+          </div>
+          <h3 class="text-xl font-semibold text-[#1e1633]">Laser-Cut Ship Design &amp; CAD</h3>
+          <p class="text-sm text-[#4a3f6b] leading-relaxed mt-4"><strong class="text-[#1e1633]">Description:</strong> I designed and fabricated a laser-cut plywood box inspired by a wooden pirate ship. I used SolidWorks to model the box and incorporate five different types of joints and four types of fasteners. I created a chipboard prototype to test my design before laser cutting the final version out of quarter-inch plywood. I also gained experience with woodworking tools, selecting joints and fasteners, and assemblies on SolidWorks.</p>
+          <h4 class="text-xs font-semibold uppercase tracking-wider text-[#6e6291] mt-5 mb-2">Skills:</h4>
+          <ul class="list-disc list-inside space-y-1 text-sm text-[#4a3f6b]">
+            <li>Basic machines such as: Band Saw, Belt Sander, and Drill Press</li>
+            <li>Concept sketching and physical prototyping</li>
+            <li>SolidWorks CAD modeling and assembly</li>
+            <li>Designing for and using the laser cutter</li>
+            <li>Joint and fastener selection</li>
+            <li>Fabrication and assembly with basic tools</li>
+            <li>Project planning and documentation</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Project 5: Biomimicry Hopper -->
+      <div class="project-card">
+        <button type="button" class="project-open" aria-haspopup="dialog">
+          <div class="project-thumb">
+            <div class="project-fallback" aria-hidden="true"><i class="fa-regular fa-image"></i></div>
+            <img src="images/images/biomimicry-hopper/1.jpg" alt="Biomimicry Hopper" loading="lazy" onerror="this.style.display='none'">
+            <div class="project-title-overlay">Biomimicry Hopper</div>
+            <span class="project-hint" aria-hidden="true"><i class="fa-solid fa-expand"></i></span>
+          </div>
+        </button>
+        <div class="project-detail" hidden>
+          <!-- Photos: add or remove <img> lines. The first one is also the card thumbnail. -->
+          <div class="project-images">
+            <img src="images/images/biomimicry-hopper/1.jpg" alt="Biomimicry Hopper photo 1">
+            <img src="images/images/biomimicry-hopper/2.jpg" alt="Biomimicry Hopper photo 2">
+            <img src="images/images/biomimicry-hopper/3.jpg" alt="Biomimicry Hopper photo 3">
+            <img src="images/images/biomimicry-hopper/4.jpg" alt="Biomimicry Hopper photo 4">
+          </div>
+          <h3 class="text-xl font-semibold text-[#1e1633]">Biomimicry Hopper</h3>
+          <p class="text-sm text-[#4a3f6b] leading-relaxed mt-4"><strong class="text-[#1e1633]">Description:</strong> I designed and built a hopper inspired by click beetles, using their unique ability to flip themselves into the air. I experimented with different shapes and weight distributions to recreate this movement using a fiberboard body, rubber tubing, and wooden dowels. I designed a trigger mechanism that stores energy by stretching the rubber tubing and releases it to make the hopper jump. I also created a collage to visually show the hopping motion, combining my interests in mechanical design and art.</p>
+          <h4 class="text-xs font-semibold uppercase tracking-wider text-[#6e6291] mt-5 mb-2">Skills:</h4>
+          <ul class="list-disc list-inside space-y-1 text-sm text-[#4a3f6b]">
+            <li>Biomimicry in mechanical design inspired by click beetles</li>
+            <li>Rubber-based energy storage and release mechanisms</li>
+            <li>Laser cutting design for custom fiberboard parts</li>
+            <li>Mechanical prototyping, testing, and iteration</li>
+            <li>Weight distribution for controlled flipping motion</li>
+            <li>Visual design inspired by natural movement</li>
+            <li>Collage creation to show mechanical motion</li>
+          </ul>
+        </div>
+      </div>
+
+
+      
+  
     </div>
   </section>
 
@@ -529,12 +534,24 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
     <div class="blank-template p-6 sm:p-7 space-y-6">
       <div>
         <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
-          <h3 class="font-semibold text-[#1e1633]">[Role / Position Title] — [Olin Assistive Technology Lab]</h3>
-          <span class="text-xs font-mono text-[#6e6291]">[Start Date – End Date]</span>
+          <h3 class="font-semibold text-[#1e1633]"> Olin Assistive Technology Lab — [UI/UX Form Factor Designer; Former Braille Cell Actuation Member]</h3>
+          <span class="text-xs font-mono text-[#6e6291]">[August 2025 - Present]</span>
         </div>
         <ul class="list-disc list-inside space-y-1 text-sm text-[#4a3f6b] mt-2.5">
-          <li>[Key responsibility or impact bullet 1]</li>
-          <li>[Key responsibility or impact bullet 2]</li>
+          <p class="text-sm text-[#4a3f6b] leading-relaxed mt-4"><strong class="text-[#1e1633]">Description:</strong> I am currently working on the UI/UX subteam of the Olin Accessible Technology Lab. We are working towards creating an open source braille learning device. I am responsible for creating our final version of the form factor of the device. This involves doing interviews and co-designs with blind educators and individuals and taking that feedback into account when making the design. I am designing the device on Onshape and prototyping with PLA 3D print. 
+</p>
+          <li>User-centered and accessible design</li>
+            <li>User group interviews/co-designs
+</li>
+            <li>Onshape CAD
+</li>
+            <li>3D printing
+</li>
+            <li>Usability testing
+</li>
+            <li>Product form factor development
+</li>
+            <li>Translating user needs into engineering requirements </li>
         </ul>
       </div>
     </div>
@@ -574,7 +591,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
     </button>
     <p>© [2029] [Eiley Shat]</p>
     <div class="flex flex-wrap items-center justify-center gap-5">
-      <a href="mailto:[ehsat@olin.edu]" class="text-link">Email</a>
+      <a href="mailto:[shateiley@gmail.com]" class="text-link">Email</a>
       <a href="[https://www.linkedin.com/in/eiley-shat-30375a3b5/]" target="_blank" rel="noopener noreferrer" class="text-link">LinkedIn</a>
     </div>
   </footer>
