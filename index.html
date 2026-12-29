@@ -3,13 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Personal engineering portfolio template for GitHub Pages with a light purple theme and Smiski easter eggs.">
+<meta name="description" content="Personal engineering portfolio template for GitHub Pages with a collage theme and Smiski easter eggs.">
 <title>Eiley Shat | Portfolio</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<!-- ============ BASE STYLES ============ -->
 <style>
 :root{
   --bg-page:#f5f0fc;--bg-nav:rgba(245,240,252,.88);--bg-surface:#ffffff;--bg-lilac:#ebe2fa;--bg-lilac-soft:#f2ecfc;
@@ -100,6 +102,135 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 .smiski-badge:hover{transform:translateY(-2px);border-color:var(--accent)}
 .smiski-badge.all-found{background:#ecfccb;border-color:#84cc16;color:#1a2e05}
 </style>
+
+<!-- ============ COLLAGE THEME (overrides the base styles above) ============ -->
+<style>
+/* Collage theme: sky background, paper pieces, tape, polaroids. Must stay AFTER the base <style>. */
+:root{
+  --bg-lilac:#efe6cf;--bg-lilac-soft:#fffbea;--bg-surface:#fffdf5;
+  --border-subtle:#d9ccaa;--border-card:#cbbd96;
+  --ink-primary:#1a1a1a;--ink-secondary:#3a362e;--ink-muted:#6f6755;
+  --accent:#d8402f;--accent-hover:#b93223;--accent-soft:#f6c9c0;
+  --paper:#fffdf5;--tomato:#d8402f;--pink:#f6a6bd;--olive:#8a9a2b;--sun:#ffe07a;--sky:#b9d9e2;
+  --sans:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;--serif:'DM Serif Display',Georgia,serif;
+  --tape-y:rgba(255,224,122,.88);--tape-p:rgba(246,166,189,.88);--tape-b:rgba(150,200,225,.88);
+}
+body{
+  background-color:var(--sky);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .3 0 0 0 0 .3 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse 38% 16% at 12% 10%,rgba(255,255,255,.8),transparent 70%),
+    radial-gradient(ellipse 44% 18% at 88% 28%,rgba(255,255,255,.72),transparent 70%),
+    radial-gradient(ellipse 50% 20% at 25% 68%,rgba(255,255,255,.66),transparent 70%),
+    radial-gradient(ellipse 40% 16% at 82% 92%,rgba(255,255,255,.72),transparent 70%);
+  background-size:160px 160px,auto,auto,auto,auto;background-attachment:scroll,fixed,fixed,fixed,fixed;
+  color:var(--ink-primary);
+}
+body [class*="text-[#1e1633]"]{color:var(--ink-primary)}
+body [class*="text-[#4a3f6b]"]{color:var(--ink-secondary)}
+body [class*="text-[#6e6291]"]{color:var(--ink-muted)}
+body [class*="text-[#8d7eb8]"]{color:var(--tomato)}
+body [class*="selection:bg-"]::selection,body ::selection{background:var(--sun);color:var(--ink-primary)}
+
+/* Headings */
+body section h2{font-family:var(--serif);font-size:2.4rem!important;line-height:1.05;font-weight:400;letter-spacing:-.01em;display:inline-block;padding:0 .35rem;
+  background:linear-gradient(transparent 52%,var(--sun) 52%,var(--sun) 88%,transparent 88%);transform:rotate(-1.5deg);color:var(--ink-primary)}
+body #projects .relative p{font-family:var(--serif);font-style:italic;font-size:1.1rem;color:var(--ink-secondary)}
+body #about h1{font-family:var(--serif);font-weight:400;font-size:3.1rem!important;line-height:1.05}
+
+/* Nav: strip of paper */
+#site-nav{background:var(--paper);border-bottom:2px dashed var(--ink-primary);-webkit-backdrop-filter:none;backdrop-filter:none}
+.nav-link{font-family:var(--sans);font-size:.75rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-secondary)}
+.nav-link:hover{color:var(--tomato)}
+.nav-link.active{color:var(--ink-primary);font-weight:700;border-bottom-color:transparent;background:linear-gradient(transparent 55%,var(--pink) 55%)}
+#site-nav span{font-family:var(--serif);font-size:1.35rem;font-weight:400}
+
+/* About: paper sheet with tape and a checker-framed photo */
+#about .blank-card{background:var(--paper);border:0;border-radius:2px;transform:rotate(-.6deg);
+  box-shadow:0 1px 2px rgba(0,0,0,.25),0 18px 30px -14px rgba(20,40,50,.55)}
+#about .blank-card:hover{border:0;box-shadow:0 1px 2px rgba(0,0,0,.25),0 18px 30px -14px rgba(20,40,50,.55)}
+#about .blank-card::before,#about .blank-card::after{content:"";position:absolute;width:104px;height:28px;z-index:6;
+  clip-path:polygon(0 0,100% 0,96% 25%,100% 50%,96% 75%,100% 100%,0 100%,4% 75%,0 50%,4% 25%)}
+#about .blank-card::before{top:-13px;left:2.2rem;background:var(--tape-y);transform:rotate(-5deg)}
+#about .blank-card::after{bottom:-12px;right:3rem;background:var(--tape-p);transform:rotate(4deg)}
+.profile-photo{overflow:visible;border:0;background:none;box-shadow:none;margin:16px}
+.profile-photo::before{content:"";position:absolute;inset:-16px;border-radius:50%;z-index:0;
+  background:conic-gradient(var(--olive) 25%,var(--paper) 0 50%,var(--olive) 0 75%,var(--paper) 0) 0 0/22px 22px;
+  box-shadow:0 10px 18px -8px rgba(0,0,0,.5)}
+.profile-photo img{border-radius:50%;z-index:1;box-shadow:0 0 0 5px var(--paper)}
+.profile-fallback{z-index:1;border-radius:50%;background:var(--bg-lilac)}
+body a[class*="bg-[#6d3fd9]"]{background:var(--tomato);color:#fff;border:2px solid var(--ink-primary);border-radius:3px;
+  box-shadow:3px 3px 0 var(--ink-primary);transform:rotate(-1.5deg);font-family:var(--sans);font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:.3rem .9rem}
+body a[class*="bg-[#6d3fd9]"]:hover{background:var(--accent-hover);transform:rotate(0) translateY(-2px)}
+.text-link{text-decoration-color:var(--tomato);text-decoration-thickness:2px}
+.text-link:hover{color:var(--tomato)}
+
+/* Project cards: taped polaroids */
+.project-card::before{content:"";position:absolute;top:-12px;left:50%;width:92px;height:26px;margin-left:-46px;z-index:6;background:var(--tape-y);
+  transform:rotate(-3deg);clip-path:polygon(0 0,100% 0,96% 25%,100% 50%,96% 75%,100% 100%,0 100%,4% 75%,0 50%,4% 25%)}
+.project-card:nth-child(3n+2)::before{background:var(--tape-p);transform:rotate(2.5deg)}
+.project-card:nth-child(3n)::before{background:var(--tape-b);transform:rotate(-1deg)}
+.project-card:nth-child(4n+1){--r:-2.2deg}.project-card:nth-child(4n+2){--r:1.6deg}
+.project-card:nth-child(4n+3){--r:-1deg}.project-card:nth-child(4n){--r:2.4deg}
+body .project-open{background:var(--paper);padding:10px 10px 66px;border-radius:2px;transform:rotate(var(--r,0deg));
+  box-shadow:0 1px 2px rgba(0,0,0,.25),0 16px 24px -12px rgba(20,40,50,.6);transition:transform .25s,box-shadow .25s}
+body .project-open:hover,body .project-open:focus-visible{transform:rotate(0) translateY(-6px) scale(1.02);
+  box-shadow:0 1px 2px rgba(0,0,0,.25),0 26px 30px -14px rgba(20,40,50,.65)}
+body .project-card .project-thumb,body .project-card .project-open:hover .project-thumb{border:0;border-radius:0;overflow:visible;transform:none;
+  background:#d9cfb8;box-shadow:inset 0 0 0 1px rgba(0,0,0,.14)}
+body .project-card .project-open:hover .project-thumb img{transform:none}
+body .project-title-overlay{inset:auto;left:0;right:0;top:100%;background:none;opacity:1;color:var(--ink-primary);text-shadow:none;
+  font-family:var(--serif);font-weight:400;font-size:1.25rem;line-height:1.15;text-align:center;padding:.5rem .25rem 0;display:block}
+.project-hint{top:-10px;right:-10px;background:var(--pink);color:var(--ink-primary);border:2px solid var(--ink-primary);width:2rem;height:2rem}
+
+/* Experience: sticky note with a pushpin */
+#experience .blank-template{position:relative;background:#fff3a8;border:0;border-radius:2px;transform:rotate(-.5deg);padding-top:2.2rem;
+  box-shadow:0 1px 2px rgba(0,0,0,.25),0 16px 26px -14px rgba(20,40,50,.6)}
+#experience .blank-template::before{content:"";position:absolute;top:-9px;left:50%;width:20px;height:20px;margin-left:-10px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#ff8f80,var(--tomato) 60%,#8f2217);box-shadow:0 4px 5px rgba(0,0,0,.4)}
+#experience .blank-template::after{content:"";position:absolute;right:0;bottom:0;width:34px;height:34px;background:linear-gradient(135deg,transparent 50%,rgba(0,0,0,.14) 50%)}
+#experience h3{font-family:var(--serif);font-weight:400;font-size:1.15rem}
+#experience .font-mono{font-family:var(--sans);font-size:.72rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+#experience .border-t{border-color:rgba(0,0,0,.25)!important;border-top-style:dashed}
+
+/* Skills: pink grid paper, cut edges, label stickers */
+#skills .blank-card{background-color:var(--pink);border:0;border-radius:0;padding:2.4rem 2rem;
+  background-image:linear-gradient(var(--tomato) 2px,transparent 2px),linear-gradient(90deg,var(--tomato) 2px,transparent 2px);background-size:34px 34px;
+  -webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50% 100%/22px 51% repeat-x,conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) 50% 0/22px 51% repeat-x;
+  mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50% 100%/22px 51% repeat-x,conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) 50% 0/22px 51% repeat-x;
+  box-shadow:none}
+#skills .blank-card:hover{box-shadow:none}
+body #skills h3{display:inline-block;background:var(--tomato);color:#fff;font-family:var(--sans);font-size:.72rem;font-weight:700;
+  text-transform:uppercase;letter-spacing:.1em;padding:.2rem .7rem;transform:rotate(-1.5deg);box-shadow:2px 2px 0 var(--ink-primary)}
+.skill-pill{background:var(--paper);color:var(--ink-primary);border:1.5px solid var(--ink-primary);border-radius:2px;font-size:.82rem;
+  box-shadow:2px 2px 0 var(--ink-primary);transform:rotate(var(--p,0deg))}
+.skill-pill:nth-child(3n+1){--p:-1.3deg}.skill-pill:nth-child(3n){--p:1.2deg}
+
+/* Footer */
+#contact{border-top:3px dashed var(--ink-primary)!important}
+#contact p,#contact a{font-family:var(--sans);font-size:.85rem}
+
+/* Popup: paper sheet over pink grid, photos like cutouts */
+#project-modal{background:var(--paper);border:0;border-radius:2px;box-shadow:0 30px 70px -20px rgba(0,0,0,.7)}
+.carousel{background-color:var(--pink);border-bottom:2px dashed var(--ink-primary);
+  background-image:linear-gradient(var(--tomato) 2px,transparent 2px),linear-gradient(90deg,var(--tomato) 2px,transparent 2px);background-size:34px 34px}
+.carousel-track img{background:transparent;padding:20px;box-sizing:border-box;filter:drop-shadow(0 8px 8px rgba(0,0,0,.4))}
+.car-btn,.car-dot{border:2px solid var(--ink-primary)}
+.car-dot.active{background:var(--tomato)}
+.modal-close{background:var(--tomato);color:#fff;border:2px solid var(--ink-primary);box-shadow:2px 2px 0 var(--ink-primary)}
+#modal-body h3{font-family:var(--serif);font-weight:400;font-size:1.8rem!important;line-height:1.1}
+#modal-body h4{display:inline-block;background:var(--tomato);color:#fff;font-family:var(--sans);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;padding:.15rem .6rem;transform:rotate(-1.5deg)}
+#modal-body .font-mono{font-family:var(--sans);font-size:.72rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.car-caption{font-family:var(--sans);font-size:.9rem;background:var(--sun);color:var(--ink-primary);border-bottom:2px dashed var(--ink-primary)}
+
+/* Smiski badge as a sticker */
+.smiski-badge{background:var(--paper);border:2px solid var(--ink-primary);border-radius:3px;box-shadow:3px 3px 0 var(--ink-primary);
+  transform:rotate(-2deg);font-family:var(--sans);font-size:.75rem;font-weight:700;-webkit-backdrop-filter:none;backdrop-filter:none}
+.smiski-badge.all-found{background:#ecfccb}
+
+@media (prefers-reduced-motion:reduce){body .project-open,.nav-link{transition:none}}
+@media (max-width:640px){body #about h1{font-size:2.5rem!important}.project-card:nth-child(n){--r:0deg}}
+</style>
 </head>
 <body class="min-h-screen antialiased selection:bg-[#e4d7fc] selection:text-[#1e1633]">
 
@@ -109,7 +240,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
   <div class="max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between">
     <a href="#about" class="shrink-0 inline-flex items-center gap-2 font-semibold text-sm text-[#1e1633] group" aria-label="Back to top">
       <i class="fa-solid fa-sparkles text-[#8d7eb8] group-hover:text-[#6d3fd9] transition-colors" aria-hidden="true"></i>
-      <span>[EShat]</span>
+      <span>Eiley Shat</span>
     </a>
     <div class="flex items-center gap-4 sm:gap-6 text-xs sm:text-sm min-w-0 ml-4 px-1 py-2 overflow-x-auto whitespace-nowrap no-scrollbar">
       <a href="#about" class="nav-link" data-section="about">About</a>
@@ -198,7 +329,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
         </div>
         <div class="min-w-0 text-center sm:text-left">
           <h1 class="text-3xl sm:text-4xl font-semibold tracking-tight text-[#1e1633]">Eiley Shat</h1>
-          <p class="text-[#6e6291] mt-2">Eiley Shat • Olin College of Engineering</p>
+          <p class="text-[#6e6291] mt-2">Mechancial Engineering • Olin College of Engineering</p>
           <p class="text-[#4a3f6b] leading-relaxed mt-5"> I am a mechanical engineering student at Olin College of Engineering with hands-on experience in rapid prototyping, fabrication, mechanical systems, and thermodynamics. I enjoy applying engineering principles to develop practical, user-centered solutions and am particularly interested in product design, thermal systems, and manufacturing. I am currently seeking a Summer 2027 engineering internship where I can apply my technical skills, contribute to meaningful projects, and continue developing as an engineer.
 </p>
           <div class="flex flex-wrap justify-center sm:justify-start gap-4 mt-6 text-sm">
@@ -304,7 +435,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
         </div>
       </div>
 
-      <!-- Project 2: Animatronic Arduino-Controlled Wooden Fish -->
+      <!-- Project 3: Animatronic Arduino-Controlled Wooden Fish -->
       <div class="project-card">
         <button type="button" class="project-open" aria-haspopup="dialog">
           <div class="project-thumb">
@@ -340,7 +471,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
         </div>
       </div>
 
-      <!-- Project 7: 2.5D Scanner -->
+      <!-- Project 4: 2.5D Scanner -->
       <div class="project-card">
         <button type="button" class="project-open" aria-haspopup="dialog">
           <div class="project-thumb">
@@ -375,8 +506,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
         </div>
       </div>
 
-
-      <!-- Project 3: Album Cover Kinetic Sculpture -->
+      <!-- Project 5: Album Cover Kinetic Sculpture -->
       <div class="project-card">
         <button type="button" class="project-open" aria-haspopup="dialog">
           <div class="project-thumb">
@@ -413,7 +543,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
         </div>
       </div>
 
-      <!-- Project 4: Niagara Falls Kinetic Sculpture -->
+      <!-- Project 6: Niagara Falls Kinetic Sculpture -->
       <div class="project-card">
         <button type="button" class="project-open" aria-haspopup="dialog">
           <div class="project-thumb">
@@ -451,7 +581,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
         </div>
       </div>
 
-      <!-- Project 8: Piano Automata -->
+      <!-- Project 7: Piano Automata -->
       <div class="project-card">
         <button type="button" class="project-open" aria-haspopup="dialog">
           <div class="project-thumb">
@@ -485,8 +615,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
         </div>
       </div>
 
-      
-      <!-- Project 6: Laser-Cut Ship Design &amp; CAD -->
+      <!-- Project 8: Laser-Cut Ship Design &amp; CAD -->
       <div class="project-card">
         <button type="button" class="project-open" aria-haspopup="dialog">
           <div class="project-thumb">
@@ -520,7 +649,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
         </div>
       </div>
 
-      <!-- Project 5: Biomimicry Hopper -->
+      <!-- Project 9: Biomimicry Hopper -->
       <div class="project-card">
         <button type="button" class="project-open" aria-haspopup="dialog">
           <div class="project-thumb">
@@ -553,9 +682,6 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
         </div>
       </div>
 
-
-      
-  
     </div>
   </section>
 
@@ -574,23 +700,17 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
           <span class="text-xs font-mono text-[#6e6291]">August 2025 - Present</span>
         </div>
         <ul class="list-disc list-inside space-y-1 text-sm text-[#4a3f6b] mt-2.5">
-          
           <li>Designing a form factor prototype on CAD of a refreshable braille device from user feedback through co-designs
 and interviews.</li>
-            <li>Prototyped components for an early-stage design of a custom coil winder for refreshable braille cells using
-SolidWorks.
-</li>
-            <li>Worked to develop an interactive installation to communicate the accessibility focused engineering found in the
-OAT Lab.
-</li>
-
-           
+          <li>Prototyped components for an early-stage design of a custom coil winder for refreshable braille cells using
+SolidWorks.</li>
+          <li>Worked to develop an interactive installation to communicate the accessibility focused engineering found in the
+OAT Lab.</li>
         </ul>
       </div>
-            <div class="border-t border-[#dfd3f5] pt-6">
+      <div class="border-t border-[#dfd3f5] pt-6">
         <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
-          <h3 class="font-semibold text-[#1e1633]">Olin College of Engineering Shops — Woodshop Assistant
-</h3>
+          <h3 class="font-semibold text-[#1e1633]">Olin College of Engineering Shops — Woodshop Assistant</h3>
           <span class="text-xs font-mono text-[#6e6291]">August 2026 - Present</span>
         </div>
         <ul class="list-disc list-inside space-y-1 text-sm text-[#4a3f6b] mt-2.5">
@@ -601,7 +721,6 @@ jigsaw, and other basic shop machines.</li>
       </div>
     </div>
   </section>
-  
 
   <!-- Skills -->
   <section id="skills" class="anchor mb-20">
